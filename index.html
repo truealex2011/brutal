@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BRUTAL.io - Build Faster</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+<style>
+@import url('https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@800,500,700,900&f[]=satoshi@900,700,500,400&display=swap');
+
+:root {
+--charcoal: #171e19;
+--yellow: #ffe17c;
+--sage: #b7c6c2;
+}
+
+body {
+font-family: 'Satoshi', sans-serif;
+color: var(--charcoal);
+background-color: #ffffff;
+}
+
+h1, h2, h3, h4, h5, h6, .font-display {
+font-family: 'Cabinet Grotesk', sans-serif;
+}
+
+/* Brutalist Design Utilities */
+.bg-dots {
+background-image: radial-gradient(var(--charcoal) 1.5px, transparent 1.5px);
+background-size: 24px 24px;
+}
+
+.brutal-border {
+border: 2px solid var(--charcoal);
+}
+
+.brutal-shadow {
+box-shadow: 6px 6px 0px 0px var(--charcoal);
+}
+
+.brutal-shadow-sm {
+box-shadow: 4px 4px 0px 0px var(--charcoal);
+}
+
+.brutal-shadow-lg {
+box-shadow: 10px 10px 0px 0px var(--charcoal);
+}
+
+/* Button Depress Effect */
+.brutal-btn {
+transition: transform 0.1s ease-out, box-shadow 0.1s ease-out;
+}
+
+.brutal-btn:hover {
+transform: translate(3px, 3px);
+box-shadow: 3px 3px 0px 0px var(--charcoal);
+}
+
+.brutal-btn:active {
+transform: translate(6px, 6px);
+box-shadow: 0px 0px 0px 0px var(--charcoal);
+}
+
+/* Marquee Animation */
+@keyframes marquee {
+0% { transform: translateX(0%); }
+100% { transform: translateX(-50%); }
+}
+
+.animate-marquee-wrapper {
+display: flex;
+width: 200%;
+animation: marquee 25s linear infinite;
+}
+
+.animate-marquee-wrapper:hover {
+animation-play-state: paused;
+}
+
+/* Custom Selection */
+::selection {
+background: var(--yellow);
+color: var(--charcoal);
+}
+</style>
+</head>
+<body>
+
+<!-- Root Container -->
+<div class="min-h-screen bg-white flex flex-col relative overflow-x-hidden">
+
+<!-- Navigation (Fixed) -->
+<header class="fixed top-0 left-0 w-full h-20 bg-white brutal-border z-50 flex items-center justify-between px-6 lg:px-12">
+<a href="#" id="nav-brand" class="flex items-center gap-2">
+<div class="w-8 h-8 bg-[#ffe17c] brutal-border flex items-center justify-center brutal-shadow-sm">
+<iconify-icon icon="lucide:triangle" class="text-xl font-black"></iconify-icon>
+</div>
+<span class="font-display font-black text-2xl tracking-tight uppercase">Brutal.io</span>
+</a>
+
+<nav class="hidden md:flex items-center gap-8 font-bold text-lg">
+<a href="#features" id="nav-features" class="hover:-translate-y-1 transition-transform relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-1 after:bg-[#171e19] hover:after:w-full after:transition-all">Features</a>
+<a href="#pricing" id="nav-pricing" class="hover:-translate-y-1 transition-transform relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-1 after:bg-[#171e19] hover:after:w-full after:transition-all">Pricing</a>
+<a href="#docs" id="nav-docs" class="hover:-translate-y-1 transition-transform relative after:content-[''] after:absolute after:-bottom-1 after:left-0 after:w-0 after:h-1 after:bg-[#171e19] hover:after:w-full after:transition-all">Documentation</a>
+</nav>
+
+<div class="flex items-center gap-4">
+<a href="#login" id="nav-login" class="hidden sm:block font-bold hover:underline underline-offset-4 decoration-2">Log In</a>
+<a href="#signup" id="nav-signup" class="bg-[#ffe17c] brutal-border brutal-shadow brutal-btn px-6 py-2.5 font-bold font-display uppercase tracking-wide flex items-center gap-2">
+Start Free
+<iconify-icon icon="lucide:arrow-right"></iconify-icon>
+</a>
+</div>
+</header>
+
+<!-- Hero Section -->
+<main class="flex-1 pt-32 pb-20 px-6 lg:px-12 relative">
+<!-- Abstract Background Elements -->
+<div class="absolute top-40 right-10 w-32 h-32 bg-[#b7c6c2] brutal-border brutal-shadow rounded-full -z-10 animate-[bounce_8s_infinite]"></div>
+<div class="absolute bottom-40 left-10 w-24 h-24 bg-[#ffe17c] brutal-border brutal-shadow rotate-12 -z-10"></div>
+
+<div class="max-w-6xl mx-auto text-center">
+<div class="inline-block bg-[#171e19] text-[#ffe17c] font-bold px-4 py-1.5 brutal-border mb-8 uppercase tracking-widest text-sm transform -rotate-2">
+Ship Faster. Break Nothing.
+</div>
+
+<h1 class="font-display font-black text-6xl md:text-8xl lg:text-[7rem] leading-[0.9] tracking-tighter mb-8 uppercase">
+Software that <br>
+<span class="bg-[#ffe17c] px-4 brutal-border inline-block mt-2 shadow-[8px_8px_0px_0px_#171e19]">doesn't suck.</span>
+</h1>
+
+<p class="text-xl md:text-2xl font-medium max-w-3xl mx-auto mb-12 leading-relaxed">
+The no-nonsense platform for shipping features faster than your competitors can schedule a meeting about them. Brutally efficient.
+</p>
+
+<div class="flex flex-col sm:flex-row items-center justify-center gap-6">
+<a href="#cta" id="hero-cta-primary" class="w-full sm:w-auto bg-[#171e19] text-white brutal-border brutal-shadow px-8 py-4 font-display font-bold text-xl uppercase tracking-wide brutal-btn flex items-center justify-center gap-3 hover:bg-gray-800">
+Deploy Now
+<iconify-icon icon="lucide:zap"></iconify-icon>
+</a>
+<a href="#demo" id="hero-cta-secondary" class="w-full sm:w-auto bg-white brutal-border brutal-shadow px-8 py-4 font-display font-bold text-xl uppercase tracking-wide brutal-btn flex items-center justify-center gap-3">
+View Demo
+</a>
+</div>
+</div>
+
+<!-- Browser Mockup -->
+<div class="mt-24 max-w-5xl mx-auto brutal-border brutal-shadow-lg rounded-t-xl overflow-hidden relative z-10">
+<!-- Browser Bar -->
+<div class="bg-[#b7c6c2] h-12 brutal-border border-t-0 border-x-0 flex items-center px-4 gap-2">
+<div class="w-3.5 h-3.5 rounded-full brutal-border bg-white"></div>
+<div class="w-3.5 h-3.5 rounded-full brutal-border bg-[#ffe17c]"></div>
+<div class="w-3.5 h-3.5 rounded-full brutal-border bg-[#171e19]"></div>
+<div class="ml-4 bg-white/50 brutal-border h-7 rounded-sm flex-1 max-w-md px-3 flex items-center text-sm font-bold">
+<iconify-icon icon="lucide:lock" class="mr-2 text-xs"></iconify-icon>
+app.brutal.io/dashboard
+</div>
+</div>
+
+<!-- Browser Content -->
+<div class="bg-[#ffe17c] bg-dots min-h-[450px] p-6 md:p-12 flex flex-col lg:flex-row gap-8 items-center">
+<!-- Mockup UI Element 1 -->
+<div class="w-full lg:w-1/2 bg-white brutal-border brutal-shadow p-6 flex flex-col h-64 hover:-translate-y-2 transition-transform duration-300">
+<div class="flex justify-between items-center mb-6">
+<h3 class="font-display font-bold text-2xl">Revenue Pipeline</h3>
+<div class="bg-[#b7c6c2] px-3 py-1 brutal-border text-sm font-bold">Live</div>
+</div>
+<div class="flex-1 border-b-2 border-dashed border-[#171e19] mb-4 relative">
+<svg class="absolute bottom-0 w-full h-32" viewBox="0 0 100 50" preserveAspectRatio="none">
+<polyline points="0,40 20,30 40,35 60,15 80,25 100,5" fill="none" stroke="#171e19" stroke-width="3"/>
+</svg>
+</div>
+<div class="flex justify-between items-end">
+<div class="text-5xl font-display font-black tracking-tighter">$1.2M</div>
+<div class="font-bold flex items-center gap-1 text-green-600">
+<iconify-icon icon="lucide:trending-up"></iconify-icon> +24%
+</div>
+</div>
+</div>
+
+<!-- Mockup UI Element 2 -->
+<div class="w-full lg:w-1/2 flex flex-col gap-6">
+<div class="bg-[#171e19] text-white brutal-border brutal-shadow p-6 flex items-center justify-between hover:translate-x-2 transition-transform duration-300">
+<div>
+<div class="text-sm text-gray-400 font-bold mb-1">New Deployments</div>
+<div class="text-3xl font-display font-bold">148<span class="text-[#ffe17c] text-xl">/today</span></div>
+</div>
+<div class="w-12 h-12 bg-[#ffe17c] text-[#171e19] brutal-border flex items-center justify-center text-2xl">
+<iconify-icon icon="lucide:server"></iconify-icon>
+</div>
+</div>
+
+<div class="bg-[#b7c6c2] brutal-border brutal-shadow p-6 relative overflow-hidden">
+<div class="relative z-10">
+<div class="font-bold mb-2 uppercase tracking-wide">System Status</div>
+<div class="text-4xl font-display font-black flex items-center gap-3">
+<span class="w-4 h-4 rounded-full bg-green-500 brutal-border animate-pulse"></span>
+All Systems Go
+</div>
+</div>
+<iconify-icon icon="lucide:activity" class="absolute -right-4 -bottom-4 text-8xl opacity-10"></iconify-icon>
+</div>
+</div>
+</div>
+</div>
+</main>
+
+<!-- Social Proof Marquee -->
+<div class="bg-[#171e19] text-[#ffe17c] border-y-2 border-[#171e19] py-5 overflow-hidden relative z-20">
+<div class="animate-marquee-wrapper flex items-center font-display font-black text-2xl md:text-3xl uppercase tracking-widest">
+<!-- First Set -->
+<div class="flex items-center whitespace-nowrap px-8">
+<span>Trusted by 10,000+ badasses</span>
+<iconify-icon icon="lucide:asterisk" class="mx-8"></iconify-icon>
+<span>Acme Corp</span>
+<iconify-icon icon="lucide:asterisk" class="mx-8"></iconify-icon>
+<span>Globex</span>
+<iconify-icon icon="lucide:asterisk" class="mx-8"></iconify-icon>
+<span>Initech</span>
+<iconify-icon icon="lucide:asterisk" class="mx-8"></iconify-icon>
+<span>Soylent</span>
+<iconify-icon icon="lucide:asterisk" class="mx-8"></iconify-icon>
+</div>
+<!-- Duplicate Set for smooth loop -->
+<div class="flex items-center whitespace-nowrap px-8">
+<span>Trusted by 10,000+ badasses</span>
+<iconify-icon icon="lucide:asterisk" class="mx-8"></iconify-icon>
+<span>Acme Corp</span>
+<iconify-icon icon="lucide:asterisk" class="mx-8"></iconify-icon>
+<span>Globex</span>
+<iconify-icon icon="lucide:asterisk" class="mx-8"></iconify-icon>
+<span>Initech</span>
+<iconify-icon icon="lucide:asterisk" class="mx-8"></iconify-icon>
+<span>Soylent</span>
+<iconify-icon icon="lucide:asterisk" class="mx-8"></iconify-icon>
+</div>
+</div>
+</div>
+
+<!-- Features Grid -->
+<section id="features" class="py-32 px-6 lg:px-12 bg-[#b7c6c2] border-b-2 border-[#171e19] relative">
+<div class="max-w-7xl mx-auto">
+<div class="mb-16 md:mb-24 flex flex-col md:flex-row md:items-end justify-between gap-8">
+<div class="max-w-2xl">
+<h2 class="font-display font-black text-5xl md:text-7xl uppercase tracking-tight mb-6">
+Why we're <span class="underline decoration-8 decoration-[#ffe17c] underline-offset-4">better.</span>
+</h2>
+<p class="text-xl font-medium">
+We stripped away the fluff and corporate jargon. Here is exactly what you get when you choose the brutal path.
+</p>
+</div>
+<div class="hidden md:block">
+<iconify-icon icon="lucide:arrow-down-right" class="text-8xl"></iconify-icon>
+</div>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+<!-- Feature 1 -->
+<div class="bg-white brutal-border p-8 lg:p-12 brutal-shadow group hover:bg-[#ffe17c] transition-colors duration-300 relative">
+<div class="w-16 h-16 bg-[#171e19] text-white brutal-border flex items-center justify-center text-3xl mb-8 group-hover:rotate-12 transition-transform duration-300">
+<iconify-icon icon="lucide:zap"></iconify-icon>
+</div>
+<h3 class="font-display font-bold text-3xl mb-4 uppercase">Insane Speed</h3>
+<p class="text-lg font-medium leading-relaxed">
+Built on rust and caffeine. Our infrastructure is so fast it finishes your requests before you even make them.
+</p>
+<div class="absolute top-6 right-6 font-display font-black text-4xl text-gray-200 group-hover:text-[#171e19]/10 transition-colors">01</div>
+</div>
+
+<!-- Feature 2 -->
+<div class="bg-white brutal-border p-8 lg:p-12 brutal-shadow group hover:bg-[#ffe17c] transition-colors duration-300 relative">
+<div class="w-16 h-16 bg-[#171e19] text-white brutal-border flex items-center justify-center text-3xl mb-8 group-hover:-rotate-12 transition-transform duration-300">
+<iconify-icon icon="lucide:shield-check"></iconify-icon>
+</div>
+<h3 class="font-display font-bold text-3xl mb-4 uppercase">Ironclad Security</h3>
+<p class="text-lg font-medium leading-relaxed">
+Military-grade encryption and automated threat termination. We don't just block hackers, we ruin their day.
+</p>
+<div class="absolute top-6 right-6 font-display font-black text-4xl text-gray-200 group-hover:text-[#171e19]/10 transition-colors">02</div>
+</div>
+
+<!-- Feature 3 -->
+<div class="bg-white brutal-border p-8 lg:p-12 brutal-shadow group hover:bg-[#ffe17c] transition-colors duration-300 relative">
+<div class="w-16 h-16 bg-[#171e19] text-white brutal-border flex items-center justify-center text-3xl mb-8 group-hover:rotate-12 transition-transform duration-300">
+<iconify-icon icon="lucide:bar-chart-2"></iconify-icon>
+</div>
+<h3 class="font-display font-bold text-3xl mb-4 uppercase">Raw Analytics</h3>
+<p class="text-lg font-medium leading-relaxed">
+No vanity metrics. Just hard, unadulterated data that tells you exactly why you're losing money and how to fix it.
+</p>
+<div class="absolute top-6 right-6 font-display font-black text-4xl text-gray-200 group-hover:text-[#171e19]/10 transition-colors">03</div>
+</div>
+
+<!-- Feature 4 -->
+<div class="bg-white brutal-border p-8 lg:p-12 brutal-shadow group hover:bg-[#ffe17c] transition-colors duration-300 relative">
+<div class="w-16 h-16 bg-[#171e19] text-white brutal-border flex items-center justify-center text-3xl mb-8 group-hover:-rotate-12 transition-transform duration-300">
+<iconify-icon icon="lucide:terminal"></iconify-icon>
+</div>
+<h3 class="font-display font-bold text-3xl mb-4 uppercase">API First</h3>
+<p class="text-lg font-medium leading-relaxed">
+Everything you can click, you can code. Extensive endpoints designed by developers who hate bad documentation.
+</p>
+<div class="absolute top-6 right-6 font-display font-black text-4xl text-gray-200 group-hover:text-[#171e19]/10 transition-colors">04</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Testimonials -->
+<section class="py-32 px-6 lg:px-12 bg-white border-b-2 border-[#171e19]">
+<div class="max-w-7xl mx-auto">
+<h2 class="font-display font-black text-5xl md:text-6xl text-center uppercase tracking-tight mb-20">
+Don't take our word for it.
+</h2>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Testimonial 1 -->
+<div class="bg-[#ffe17c] brutal-border p-8 brutal-shadow rounded-tl-[3rem] rounded-br-[3rem] flex flex-col justify-between">
+<div>
+<div class="flex gap-1 mb-6 text-2xl">
+<iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+<iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+<iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+<iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+<iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+</div>
+<p class="text-xl font-bold leading-tight mb-8">
+"We migrated our entire stack in a weekend. It was painful, but Brutal made it slightly less painful. 10/10 would suffer again."
+</p>
+</div>
+<div class="flex items-center gap-4 border-t-2 border-[#171e19] pt-6">
+<div class="w-12 h-12 bg-white brutal-border overflow-hidden">
+<img src="https://i.pravatar.cc/150?img=11" alt="User" class="w-full h-full object-cover grayscale">
+</div>
+<div>
+<div class="font-display font-bold text-lg uppercase">Sarah Jenkins</div>
+<div class="text-sm font-bold opacity-75">CTO, TechCorp</div>
+</div>
+</div>
+</div>
+
+<!-- Testimonial 2 -->
+<div class="bg-[#b7c6c2] brutal-border p-8 brutal-shadow rounded-tr-[3rem] rounded-bl-[3rem] flex flex-col justify-between mt-0 md:mt-12">
+<div>
+<div class="flex gap-1 mb-6 text-2xl">
+<iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+<iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+<iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+<iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+<iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+</div>
+<p class="text-xl font-bold leading-tight mb-8">
+"I used to spend 40% of my time fighting with config files. Now I spend that time judging other developers' code choices."
+</p>
+</div>
+<div class="flex items-center gap-4 border-t-2 border-[#171e19] pt-6">
+<div class="w-12 h-12 bg-[#ffe17c] brutal-border overflow-hidden">
+<img src="https://i.pravatar.cc/150?img=33" alt="User" class="w-full h-full object-cover grayscale">
+</div>
+<div>
+<div class="font-display font-bold text-lg uppercase">Marcus Vance</div>
+<div class="text-sm font-bold opacity-75">Lead Engineer</div>
+</div>
+</div>
+</div>
+
+<!-- Testimonial 3 -->
+<div class="bg-[#171e19] text-white brutal-border p-8 brutal-shadow rounded-tl-[3rem] rounded-br-[3rem] flex flex-col justify-between">
+<div>
+<div class="flex gap-1 mb-6 text-2xl text-[#ffe17c]">
+<iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+<iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+<iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+<iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+<iconify-icon icon="lucide:star" class="fill-current"></iconify-icon>
+</div>
+<p class="text-xl font-bold leading-tight mb-8">
+"No rounded corners. No soft shadows. Just pure, unadulterated performance. It matches my cold, dead heart."
+</p>
+</div>
+<div class="flex items-center gap-4 border-t-2 border-white/20 pt-6">
+<div class="w-12 h-12 bg-white brutal-border border-white overflow-hidden">
+<img src="https://i.pravatar.cc/150?img=68" alt="User" class="w-full h-full object-cover grayscale">
+</div>
+<div>
+<div class="font-display font-bold text-lg uppercase text-[#ffe17c]">Alex Chen</div>
+<div class="text-sm font-bold opacity-75">Indie Hacker</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Final CTA -->
+<section class="py-32 px-6 lg:px-12 bg-[#ffe17c] bg-dots relative overflow-hidden flex items-center justify-center">
+<!-- Decorative background text -->
+<div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[150%] text-center opacity-10 pointer-events-none z-0">
+<h2 class="font-display font-black text-[15rem] leading-none whitespace-nowrap uppercase tracking-tighter">LFG LFG LFG LFG</h2>
+</div>
+
+<div class="bg-white brutal-border brutal-shadow-lg p-10 md:p-20 max-w-4xl w-full relative z-10 text-center">
+<h2 class="font-display font-black text-5xl md:text-7xl uppercase tracking-tighter mb-6">
+Ready to stop <br> messing around?
+</h2>
+<p class="text-xl md:text-2xl font-medium mb-10 max-w-2xl mx-auto">
+Join 10,000+ developers who have already made the switch. Setup takes 3 minutes.
+</p>
+
+<form onsubmit="event.preventDefault();" class="flex flex-col sm:flex-row gap-4 max-w-xl mx-auto">
+<input type="email" placeholder="Enter your work email" 
+class="flex-1 h-16 px-6 text-lg brutal-border focus:outline-none focus:ring-4 focus:ring-[#b7c6c2] bg-[#f8f9fa] placeholder:text-gray-400 font-bold" required>
+<button type="submit" id="cta-submit-btn"
+class="h-16 px-10 bg-[#171e19] text-[#ffe17c] font-display font-black text-xl uppercase tracking-wide brutal-border brutal-shadow brutal-btn whitespace-nowrap">
+Start Building
+</button>
+</form>
+
+<p class="mt-6 text-sm font-bold text-gray-500 uppercase tracking-widest">
+14-day free trial. No credit card required.
+</p>
+</div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-[#171e19] text-white border-t-4 border-[#ffe17c] pt-20 pb-10 px-6 lg:px-12">
+<div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
+<div class="md:col-span-1">
+<a href="#" id="footer-brand" class="flex items-center gap-2 mb-6">
+<div class="w-10 h-10 bg-[#ffe17c] border-2 border-[#171e19] flex items-center justify-center">
+<iconify-icon icon="lucide:triangle" class="text-2xl font-black text-[#171e19]"></iconify-icon>
+</div>
+<span class="font-display font-black text-3xl tracking-tight uppercase">Brutal.io</span>
+</a>
+<p class="font-medium opacity-80 mb-6 max-w-xs">
+Building software tools for people who actually want to get work done.
+</p>
+<div class="flex gap-4">
+<a href="#" id="social-twitter" class="w-10 h-10 bg-white text-[#171e19] brutal-border flex items-center justify-center hover:bg-[#ffe17c] transition-colors">
+<iconify-icon icon="lucide:twitter" class="text-xl"></iconify-icon>
+</a>
+<a href="#" id="social-github" class="w-10 h-10 bg-white text-[#171e19] brutal-border flex items-center justify-center hover:bg-[#ffe17c] transition-colors">
+<iconify-icon icon="lucide:github" class="text-xl"></iconify-icon>
+</a>
+<a href="#" id="social-discord" class="w-10 h-10 bg-white text-[#171e19] brutal-border flex items-center justify-center hover:bg-[#ffe17c] transition-colors">
+<iconify-icon icon="lucide:message-square" class="text-xl"></iconify-icon>
+</a>
+</div>
+</div>
+
+<div>
+<h4 class="font-display font-black text-xl mb-6 uppercase tracking-widest text-[#b7c6c2]">Product</h4>
+<ul class="space-y-4 font-bold">
+<li><a href="#" id="footer-feat" class="hover:text-[#ffe17c] hover:translate-x-1 transition-all inline-block">Features</a></li>
+<li><a href="#" id="footer-price" class="hover:text-[#ffe17c] hover:translate-x-1 transition-all inline-block">Pricing</a></li>
+<li><a href="#" id="footer-change" class="hover:text-[#ffe17c] hover:translate-x-1 transition-all inline-block">Changelog</a></li>
+<li><a href="#" id="footer-docs" class="hover:text-[#ffe17c] hover:translate-x-1 transition-all inline-block">Documentation</a></li>
+</ul>
+</div>
+
+<div>
+<h4 class="font-display font-black text-xl mb-6 uppercase tracking-widest text-[#b7c6c2]">Company</h4>
+<ul class="space-y-4 font-bold">
+<li><a href="#" id="footer-about" class="hover:text-[#ffe17c] hover:translate-x-1 transition-all inline-block">About Us</a></li>
+<li><a href="#" id="footer-blog" class="hover:text-[#ffe17c] hover:translate-x-1 transition-all inline-block">Blog</a></li>
+<li><a href="#" id="footer-careers" class="hover:text-[#ffe17c] hover:translate-x-1 transition-all inline-block">Careers <span class="bg-[#ffe17c] text-[#171e19] text-xs px-2 py-0.5 ml-2 uppercase brutal-border">Hiring</span></a></li>
+<li><a href="#" id="footer-contact" class="hover:text-[#ffe17c] hover:translate-x-1 transition-all inline-block">Contact</a></li>
+</ul>
+</div>
+
+<div>
+<h4 class="font-display font-black text-xl mb-6 uppercase tracking-widest text-[#b7c6c2]">Legal</h4>
+<ul class="space-y-4 font-bold">
+<li><a href="#" id="footer-privacy" class="hover:text-[#ffe17c] hover:translate-x-1 transition-all inline-block">Privacy Policy</a></li>
+<li><a href="#" id="footer-terms" class="hover:text-[#ffe17c] hover:translate-x-1 transition-all inline-block">Terms of Service</a></li>
+<li><a href="#" id="footer-sec" class="hover:text-[#ffe17c] hover:translate-x-1 transition-all inline-block">Security</a></li>
+</ul>
+</div>
+</div>
+
+<div class="max-w-7xl mx-auto border-t-2 border-white/20 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
+<p class="font-bold opacity-70">© 2024 Brutal.io Inc. All rights reserved.</p>
+<div class="flex items-center gap-2 font-bold opacity-70">
+Status: <span class="w-3 h-3 bg-green-500 rounded-full inline-block ml-1 brutal-border border-white"></span> Operational
+</div>
+</div>
+</footer>
+
+</div>
+
+</body>
+</html>
